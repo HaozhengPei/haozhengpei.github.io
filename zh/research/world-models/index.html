@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../../../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/research-pages.css?v=2354520e7c">
-  <link rel="stylesheet" href="../../../assets/chinese-typography.css?v=bfa7ea91b0">
-  <script src="../../../language.js?v=802c5b58a4" defer></script>
+  <link rel="stylesheet" href="../../../assets/research-pages.css?v=17132920a8">
+  <link rel="stylesheet" href="../../../assets/chinese-typography.css?v=159bc7e25a">
+  <script src="../../../language.js?v=0a4f449db2" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>面向机器人学习的世界模型与仿真 | 裴浩正 Haozheng Pei</title>
-  <meta name="description" content="裴浩正在佐治亚理工学院 Bo Zhu 教授课题组参与的研究：从地形生成与导航场景搜索切入，探索世界模型与物理仿真在机器人学习中的应用。">
+  <meta name="description" content="裴浩正在佐治亚理工学院 Bo Zhu 教授课题组研究世界模型与物理仿真，通过六轮车在沙地上的行驶实验，研究车轮打滑与下陷的关系。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://haozhengpei.github.io/zh/research/world-models/">
   <link rel="alternate" hreflang="en" href="https://haozhengpei.github.io/research/world-models/">
   <link rel="alternate" hreflang="zh-CN" href="https://haozhengpei.github.io/zh/research/world-models/">
   <link rel="alternate" hreflang="x-default" href="https://haozhengpei.github.io/research/world-models/">
   <meta property="og:title" content="面向机器人学习的世界模型与仿真 | 裴浩正 Haozheng Pei">
-  <meta property="og:description" content="裴浩正在佐治亚理工学院 Bo Zhu 教授课题组参与的研究：从地形生成与导航场景搜索切入，探索世界模型与物理仿真在机器人学习中的应用。">
+  <meta property="og:description" content="裴浩正在佐治亚理工学院 Bo Zhu 教授课题组研究世界模型与物理仿真，通过六轮车在沙地上的行驶实验，研究车轮打滑与下陷的关系。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Haozheng Pei">
   <meta property="og:url" content="https://haozhengpei.github.io/zh/research/world-models/">
@@ -33,37 +33,44 @@
   <nav aria-label="页面导航"><a href="../../../zh/academic/index.html">学术版</a><a class="language-switch" href="../../../research/world-models/index.html" lang="en" hreflang="en" aria-label="Switch to English">English</a></nav>
 </header>
 <main id="main">
-  <article>
-    <header class="paper-header">
+  <article class="rover-paper">
+    <header class="paper-header"><div>
       <p class="paper-kicker">RobotGen Studio · 在研</p>
-      <h1>面向机器人学习的世界模型与仿真</h1>
+      <h1>车开上沙地，世界模型需要预测什么？</h1>
       <p class="paper-role">佐治亚理工学院 · Bo Zhu 教授课题组 · 科研助理<br>2026 年 10 月至今</p>
-      <p class="paper-deck">我目前从地形参数搜索入手，研究如何选择仿真场景，更有效地发现导航中的问题。现阶段主要进行文献调研和初步实验设计，后续希望将场景搜索与沙漠仿真结合，用于导航和模型测试。</p>
-      <div class="paper-actions"><a href="#approach">当前方向 <span aria-hidden="true">↓</span></a><a href="../../../zh/academic/index.html#world-models">学术版简介 <span aria-hidden="true">↗</span></a></div>
+      <p class="paper-deck">车轮一边转，一边把沙子往后推。只看车轮转得多快、车往前走了多远，能判断它会陷多深吗？我用六轮车做了一组沙地仿真实验。</p>
+      <div class="paper-actions"><a href="#questions">看实验结果 <span aria-hidden="true">↓</span></a><a href="../../../zh/academic/index.html#world-models">学术版简介 <span aria-hidden="true">↗</span></a></div>
+    </div>
+      <figure><img src="../../../assets/research/sand-rover.webp" width="981" height="920" alt="六轮车驶过由颗粒组成的模拟沙床" fetchpriority="high"></figure>
     </header>
-
     <section class="paper-section" id="approach">
-      <h2>先从可控的地形变化开始</h2>
-      <p>初步计划固定地形生成器、车辆和控制器，只改变坡度、地表起伏、障碍物布局等少量参数。每次生成地形后，让车辆尝试导航，记录结果，再决定下一组参数。这样可以先把研究范围收窄，比较不同搜索策略如何选择下一次测试场景。</p>
+      <h2>会被车轮推开的沙床</h2><p>我沿用了课题组 Dessertic 仿真器里的六轮车。原来，仿真器用高度场记录沙面的起伏。为了看清轮子下面的沙子往哪儿走，我用离散元法搭了一个三维沙床。每个颗粒都能平移、转动，也能把力传给周围的颗粒。</p><p>我分别实现了 CPU 和 GPU 求解器。每个时间步，程序都会把接触产生的力和力矩逐轮汇总，再传回车身。把两套实现的结果逐轮对照，就能检查数值误差对实验的影响。</p>
     </section>
-
     <section class="paper-section" id="questions">
-      <h2>什么样的场景值得研究？</h2>
-      <p>在相同仿真预算下，搜索能否比随机采样更快找到可复现的问题？找到的是不同的失败原因，还是同一类失败的反复出现？我正在考虑用导航成功率、通行时间和失败位置等指标进行评价。同时需要给参数设定合理范围，并分别检查物理合理性与可通行性：地形符合物理规律，并不意味着一定存在能通过的路线。</p>
+      <h2>打滑少了，车轮就陷得浅吗？</h2><p>我在 16 米见方的沙床上做了两组对照。沙床由 510,722 个直径 50 毫米的模拟球体组成。每次行驶 2 秒，保持驱动指令不变，把颗粒的滚动阻力系数从 0 调到 0.05，再分别用地球和火星的重力加速度重复实验。</p>
+      <div class="results-table">
+        <table>
+          <caption>箭头两端分别对应滚动阻力系数 0 和 0.05。</caption>
+          <thead><tr><th scope="col">重力条件</th><th scope="col">平均滑移率</th><th scope="col">平均下陷深度</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">地球</th><td>30.0% → 20.5%</td><td>16.61 → 15.53 mm</td></tr>
+            <tr><th scope="row">火星</th><td>47.7% → 29.8%</td><td>2.10 → 6.05 mm</td></tr>
+          </tbody>
+        </table>
+        <p class="conditions">统计行驶开始后 1 到 2 秒内六个车轮的平均值，每个车辆时间步包含 32 个颗粒子步。下陷深度以初始沙面为基准。</p>
+      </div>
+      <p>两组实验中，车轮的滑移率都下降了。但在地球重力下，车轮少陷了 1.08 毫米，在火星重力下却多陷了 3.95 毫米。如果世界模型把打滑减少当成下陷变浅的信号，就会判断错其中一种情况。</p>
     </section>
-
     <section class="paper-section" id="context">
-      <h2>与世界模型的联系</h2>
-      <p>Bo Zhu 教授课题组的 RobotGen Studio 希望把场景重建、物理模拟、任务与操作示范生成连接起来，为机器人学习及视觉—语言—动作模型提供环境和训练数据，也关注如何积累和复用不同任务中的数据与经验。地形搜索是我目前的切入点，希望由此研究仿真环境如何支持模型评估与学习。</p>
-      <p>这一方向延续了我对可执行世界表示、编程智能体和仿真的兴趣。地形生成器负责构建环境，预测型世界模型则估计动作在环境中会产生什么后果。后续可以利用场景搜索，寻找模型预测错误影响导航决策的情况。不过，车辆导航失败本身并不能说明世界模型预测有误，仍需区分模型、控制器和仿真带来的影响。</p>
+      <h2>先把车拿开，只看沙子</h2><p>为了单独检查沙子的运动，我做了一个更小的倾倒实验。我从漏斗里倒出 5,339 个直径 3 毫米的模拟颗粒，改变初始装填方式、接触模型和碰撞及摊开阶段的时间步长，一共比较了 54 组实验条件。</p>
+      <figure class="paper-figure"><img src="../../../assets/research/sand-profiles.png" width="1958" height="230" alt="一次模拟倾倒中，能圈住九成颗粒的半径从最后一颗沙粒落地时的 64.7 毫米，增至 9.6 秒时的 70.6 毫米。" loading="lazy"><figcaption>一次模拟倾倒中，能圈住九成颗粒的半径从最后一颗沙粒落地时的 64.7 毫米，增至 9.6 秒时的 70.6 毫米。</figcaption></figure>
+      <p>在 4.8 秒这个时刻，我逐次把某一阶段的时间步长减半。72 组对照中，圈住九成颗粒的半径变化都在 0.5 毫米以内。可把模拟继续跑到 9.6 秒，沙堆还在摊开。这让我意识到，即使数值已经对步长不太敏感，也得等沙堆真正停稳，才能拿它的坡角和实测值比较。</p>
     </section>
-
     <section class="paper-section" id="next">
-      <h2>下一步</h2>
-      <p>我计划先比较随机采样与一种简单搜索方法，并保存可回放、可重复测试的案例。之后进一步完善和扩展课题组的沙漠模拟器，将场景搜索接入导航与模型测试，围绕仿真质量、搜索效率和场景多样性继续细化研究问题。</p>
+      <h2>下一步怎么检验世界模型</h2><p>下一步，我想用训练好的世界模型，在相同的驱动指令下预测滑移率、下陷深度和行驶距离，再和仿真轨迹逐项对照。第一个问题就是，模型能否预测出下陷深度的变化方向会随重力条件反转？要进一步判断预测在真实沙地上是否成立，还需要用实测数据校验颗粒和车轮的接触模型。</p>
     </section>
   </article>
 </main>
-<footer class="detail-footer"><a href="../../../zh/index.html#research">返回研究列表</a><a href="../../../zh/academic/index.html">学术版 <span aria-hidden="true">↗</span></a></footer>
+<footer class="detail-footer"><a href="../../../zh/index.html#world-models">返回研究列表</a><a href="../../../zh/academic/index.html">学术版 <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>

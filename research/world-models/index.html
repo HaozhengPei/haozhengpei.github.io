@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/research-pages.css?v=2354520e7c">
-  <script src="../../language.js?v=802c5b58a4" defer></script>
+  <link rel="stylesheet" href="../../assets/research-pages.css?v=17132920a8">
+  <script src="../../language.js?v=0a4f449db2" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>World Models and Simulation | Haozheng Pei | Georgia Tech</title>
-  <meta name="description" content="Haozheng Pei’s research with Prof. Bo Zhu’s group: terrain generation, navigation scenario search, and world models for robot learning.">
+  <meta name="description" content="Haozheng Pei studies world models for robot learning in Prof. Bo Zhu’s group at Georgia Tech using six-wheel rover simulations on deformable sand.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://haozhengpei.github.io/research/world-models/">
   <link rel="alternate" hreflang="en" href="https://haozhengpei.github.io/research/world-models/">
   <link rel="alternate" hreflang="zh-CN" href="https://haozhengpei.github.io/zh/research/world-models/">
   <link rel="alternate" hreflang="x-default" href="https://haozhengpei.github.io/research/world-models/">
   <meta property="og:title" content="World Models and Simulation | Haozheng Pei | Georgia Tech">
-  <meta property="og:description" content="Haozheng Pei’s research with Prof. Bo Zhu’s group: terrain generation, navigation scenario search, and world models for robot learning.">
+  <meta property="og:description" content="Haozheng Pei studies world models for robot learning in Prof. Bo Zhu’s group at Georgia Tech using six-wheel rover simulations on deformable sand.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Haozheng Pei">
   <meta property="og:url" content="https://haozhengpei.github.io/research/world-models/">
@@ -32,37 +32,44 @@
   <nav aria-label="Page navigation"><a href="../../academic/index.html">Academic version</a><a class="language-switch" href="../../zh/research/world-models/index.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a></nav>
 </header>
 <main id="main">
-  <article>
-    <header class="paper-header">
+  <article class="rover-paper">
+    <header class="paper-header"><div>
       <p class="paper-kicker">RobotGen Studio · Ongoing research</p>
-      <h1>World Models and Simulation for Robot Learning</h1>
+      <h1>What should a rover’s world model predict?</h1>
       <p class="paper-role">Research Assistant · Prof. Bo Zhu’s group · Georgia Tech<br>October 2026–present</p>
-      <p class="paper-deck">My current focus is procedural terrain search: how can we choose simulated environments that reveal weaknesses in navigation? I am reviewing related work and designing initial experiments, with the aim of connecting scenario search to desert simulation and model evaluation.</p>
-      <div class="paper-actions"><a href="#approach">Current direction <span aria-hidden="true">↓</span></a><a href="../../academic/index.html#world-models">Academic overview <span aria-hidden="true">↗</span></a></div>
+      <p class="paper-deck">A spinning wheel can dig into sand even as the rover moves forward. I use simulations to ask when wheel motion tells us how far the rover will sink, and when we need to model the ground underneath it.</p>
+      <div class="paper-actions"><a href="#questions">See the results <span aria-hidden="true">↓</span></a><a href="../../academic/index.html#world-models">Academic overview <span aria-hidden="true">↗</span></a></div>
+    </div>
+      <figure><img src="../../assets/research/sand-rover.webp" width="981" height="920" alt="A six-wheeled rover on a simulated bed of sand grains" fetchpriority="high"></figure>
     </header>
-
     <section class="paper-section" id="approach">
-      <h2>A controlled starting point</h2>
-      <p>I plan to begin with a fixed terrain generator, vehicle, and controller, varying a small set of parameters such as slope, surface roughness, and obstacle layout. The proposed loop generates a terrain, runs a navigation trial, records the outcome, and selects the next parameters. Keeping these components fixed would make it easier to study the search strategy itself.</p>
+      <h2>Modeling the ground beneath each wheel</h2><p>I started with the six-wheel vehicle in our group’s Dessertic simulator. A height field records the shape of the surface. To track how grains move underneath a wheel, I built a three-dimensional sand bed using the discrete element method. Each particle can translate, rotate and exchange forces with its neighbors.</p><p>I wrote CPU and GPU solvers that sum the contact forces and torques on each wheel and feed them back to the chassis. Comparing the solvers wheel by wheel helps me separate numerical differences from changes in the contact model.</p>
     </section>
-
     <section class="paper-section" id="questions">
-      <h2>Which scenarios are useful?</h2>
-      <p>Can search find reproducible failures more efficiently than random sampling under the same simulation budget? Does it uncover different failure mechanisms, or repeatedly find the same case? I am considering navigation success, travel time, and failure location as evaluation signals. Parameter bounds should exclude unrealistic terrain, while physical validity and navigability need separate checks: a plausible landscape may still have no traversable route.</p>
+      <h2>Less slip, deeper tracks?</h2><p>I ran paired two-second drives on the same 16 × 16 m bed of 510,722 simulated spheres, each 50 mm in diameter. I held the drive command fixed and changed the grain rolling resistance coefficient from 0 to 0.05. I repeated the comparison under Earth and Mars gravity.</p>
+      <div class="results-table">
+        <table>
+          <caption>Each arrow shows the change from 0 to 0.05 rolling resistance.</caption>
+          <thead><tr><th scope="col">Gravity</th><th scope="col">Mean slip</th><th scope="col">Mean sinkage</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Earth</th><td>30.0% → 20.5%</td><td>16.61 → 15.53 mm</td></tr>
+            <tr><th scope="row">Mars</th><td>47.7% → 29.8%</td><td>2.10 → 6.05 mm</td></tr>
+          </tbody>
+        </table>
+        <p class="conditions">Means over all six wheels from 1 to 2 seconds into each drive, with 32 particle substeps per vehicle step. Sinkage is measured below the initial surface.</p>
+      </div>
+      <p>Under Earth gravity the wheels sank 1.08 mm less. Under Mars gravity they sank 3.95 mm more. In both cases slip decreased. A world model that treats less slip as a sign of shallower tracks would get one of these cases wrong.</p>
     </section>
-
     <section class="paper-section" id="context">
-      <h2>The connection to world models</h2>
-      <p>Within Prof. Bo Zhu’s group, RobotGen Studio aims to connect scene reconstruction, physics simulation, task generation, and demonstrations for robot learning, including vision-language-action models. The project also considers how data and experience can be retained and reused across tasks. My terrain-search work is an early step toward studying how these environments can support evaluation and learning.</p>
-      <p>This direction sits within my broader interest in executable world representations and coding agents for simulation. A terrain generator defines an environment; a predictive world model estimates what actions will do within it. Eventually, scenario search could help identify conditions where prediction errors affect navigation decisions. A vehicle’s failure alone would not establish that its world model was wrong.</p>
+      <h2>Checking the sand on its own</h2><p>To isolate the behavior of the material, I simulated pouring 5,339 smaller, 3 mm spheres. Across 54 settings, I varied the initial packing, the contact law and the time steps during impact and spreading.</p>
+      <figure class="paper-figure"><img src="../../assets/research/sand-profiles.png" width="1958" height="230" alt="In one simulated pour, the radius containing 90% of the grains grew from 64.7 mm at the last landing to 70.6 mm at 9.6 s." loading="lazy"><figcaption>In one simulated pour, the radius containing 90% of the grains grew from 64.7 mm at the last landing to 70.6 mm at 9.6 s.</figcaption></figure>
+      <p>At 4.8 seconds, halving one time step changed the radius containing 90% of the grains by less than 0.5 mm in all 72 comparisons. Yet the pile kept spreading. That distinction matters when choosing what to compare with a physical experiment. A measurement can be stable across time steps while the material is still moving.</p>
     </section>
-
     <section class="paper-section" id="next">
-      <h2>Next steps</h2>
-      <p>I plan to compare random sampling with a simple search baseline and retain replayable cases for analysis. The next stage would extend the group’s desert simulator and integrate scenario search into navigation and model testing. Simulation fidelity, search efficiency, and scenario diversity will guide how I refine the research question.</p>
+      <h2>Testing a world model</h2><p>I want to replay identical drive commands and compare a learned model’s predictions of slip, sinkage and travel against these trajectories. My first test is whether the model predicts the reversal in sinkage when gravity changes. Evaluating real-world driving will also require physical measurements of the sand and wheel contacts.</p>
     </section>
   </article>
 </main>
-<footer class="detail-footer"><a href="../../index.html#research">Back to research</a><a href="../../academic/index.html">Academic version <span aria-hidden="true">↗</span></a></footer>
+<footer class="detail-footer"><a href="../../index.html#world-models">Back to research</a><a href="../../academic/index.html">Academic version <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>

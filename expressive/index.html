@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#090c12">
   <link rel="icon" href="../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="preload" href="../assets/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=fda8a33706">
-  <script src="site.js?v=41e77ef2ca" defer></script><script src="hero.js?v=54f05e9cb5" defer></script>
-  <script src="../language.js?v=802c5b58a4" defer></script>
-  <link rel="stylesheet" href="../assets/photo-viewer.css?v=28ba1ac8b4">
-  <script src="../assets/photo-viewer.js?v=dce5b9a9ef" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c9a2252018">
+  <script src="site.js?v=ee36bbf114" defer></script><script src="hero.js?v=f52e2d9da3" defer></script>
+  <script src="../language.js?v=0a4f449db2" defer></script>
+  <link rel="stylesheet" href="../assets/photo-viewer.css?v=d3879f49c6">
+  <script src="../assets/photo-viewer.js?v=d9984de01e" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>Haozheng Pei (裴浩正) | Georgia Tech</title>
   <meta name="description" content="Haozheng Pei (裴浩正), a Georgia Tech undergraduate in Mathematics and Industrial and Systems Engineering. Research, publications, CV, and contact.">
@@ -80,7 +80,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="wordmark" href="#home" aria-label="Haozheng Pei, home">HP<span>✦</span></a>
-  <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#about">About</a><a href="#life">Life</a></nav>
+  <button type="button" hidden class="menu-toggle" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
+  <nav id="primary-nav" aria-label="Main navigation"><a href="#research">Research</a><a href="#about">About</a><a href="#life">Life</a><a class="nav-contact" href="#contact">Contact</a></nav>
   <a class="language-switch" href="../zh/index.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a>
   <a class="academic-switch" href="../academic/index.html">Academic version <span aria-hidden="true">↗</span></a>
 </header>
@@ -90,33 +91,88 @@
       <div class="hero-identity"><p class="hello">Hi, I’m</p>
       <h1 id="name">Haozheng Pei</h1></div>
       <p class="hero-location">Based in Atlanta · Home in Beijing</p>
-      <p class="hero-intro">I’m a Georgia Tech undergraduate studying <strong>what generative models cover</strong>—and how reliably we can tell from finite samples.</p>
-      <p class="hero-research">I also work with Prof. Bo Zhu’s group on world models and simulation, starting with terrain generation and navigation scenarios.</p>
-      <p class="hero-personal">Outside research, I play tennis and badminton. My two huskies, <a href="#harvard-yale">Harvard and Yale</a>, are like brothers to me.</p>
-      <a class="hero-cta" href="#research">My research <span aria-hidden="true">↘</span></a>
+      <p class="hero-intro">I’m an undergraduate at Georgia Tech. I study <a href="#mode-recall">what generative models miss</a> and how <a href="#world-models">world models</a> can predict a rover’s motion on sand.</p>
+      <p class="hero-personal">I play tennis and badminton, and I have two huskies named <a href="#harvard-yale">Harvard and Yale</a>.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#research">Research <span aria-hidden="true">↓</span></a>
+        <a href="../assets/Haozheng_Pei_CV.pdf?v=fd47d78d3b" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+        <a href="mailto:hpei8@gatech.edu">Email <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/haozheng-pei/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="ambient-visual" aria-hidden="true">
       <div class="hero-art" id="hero-art"><img id="hero-fallback" src="../assets/ambient-poster.svg?v=1871c17252" alt=""><canvas id="hero-canvas"></canvas></div>
     </div>
     <button type="button" class="ambient-toggle" id="motion-toggle" aria-label="Pause background animation" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span></button>
-    <div class="hero-bottom"><span>Mathematics + Industrial &amp; Systems Engineering</span><div><a href="../assets/Haozheng_Pei_CV.pdf?v=fd47d78d3b">CV ↗</a><a href="https://www.linkedin.com/in/haozheng-pei/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#contact">Email ↘</a></div></div>
+
   </section>
 
   <section class="research section-wrap" id="research" aria-labelledby="research-title">
     <div class="section-heading"><h2 id="research-title">Research<span>.</span></h2><p>Generative models, world models, and audiovisual learning.</p></div>
     <article class="lead-project" id="mode-recall">
-      <div class="lead-copy"><p class="project-meta">First author <span>·</span> ICLR 2027 · Under review</p><h3>Certifying what your<br>generative model covers</h3><p class="project-subtitle">Labeller-conditional, finite-sample mode-recall guarantees</p><p class="paper-authors" lang="en"><strong>Haozheng Pei</strong><sup>1</sup>, Jian Xu<sup>2</sup></p><p class="paper-affiliations"><sup>1</sup> Georgia Institute of Technology <span aria-hidden="true">·</span> <sup>2</sup> RIKEN</p><p>How can we assess mode coverage when the classifier itself makes mistakes? I developed a finite-sample framework that certifies whether each mode meets a frequency threshold, falls below it, or remains inconclusive.</p><p class="research-scope">Guarantees require the labeller’s error bounds to hold on generated data.</p><p class="project-date">May 2026 — Present</p></div>
-      <figure class="mode-art paper-evidence"><div class="paper-figure-frame"><img src="../assets/research/mode-recall-coverage.png" alt="StackedMNIST results: the certified bound tracks true mode coverage as modes are removed, while nearest-neighbour recall overestimates it." width="1100" height="800" loading="lazy"></div><figcaption>Figure 7 · 1,000 StackedMNIST modes, 12 seeds per removal level.</figcaption></figure>
+      <div class="lead-copy"><p class="project-meta">First author <span>·</span> ICLR 2027 · Under review</p><h3>Certifying what your<br>generative model covers</h3><p class="project-subtitle">Labeller-conditional, finite-sample mode-recall guarantees</p><p class="paper-authors" lang="en"><strong>Haozheng Pei</strong><sup>1</sup>, Jian Xu<sup>2</sup></p><p class="paper-affiliations"><sup>1</sup> Georgia Institute of Technology <span aria-hidden="true">·</span> <sup>2</sup> RIKEN</p><p>If a digit combination is missing from a sample, does the model rarely generate it, or was the sample too small? I developed a test that certifies whether a mode meets a frequency threshold, falls below it, or remains inconclusive.</p><p class="research-scope">The guarantee allows for classification errors, provided their bounds hold on generated data.</p><p class="project-date">May 2026 — Present</p></div>
+      <figure class="coverage" aria-label="StackedMNIST · 1,000 modes">
+        <div class="coverage-top"><span>StackedMNIST · 1,000 modes</span><span class="chart-readout" aria-live="polite">50% removed</span></div>
+        <div class="metrics">
+        <div class="metric series-0"><span>True coverage</span><strong>50%</strong></div>
+        <div class="metric series-1"><span>Certified bound</span><strong>50%</strong></div>
+        <div class="metric series-2"><span>NN recall</span><strong>81%</strong></div>
+        </div><div class="plot"><svg viewBox="0 0 400 185" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 182.0h400" class="grid-line"/>
+        <path d="M0 137.0h400" class="grid-line"/>
+        <path d="M0 92.0h400" class="grid-line"/>
+        <path d="M0 47.0h400" class="grid-line"/>
+        <path d="M0 2.0h400" class="grid-line"/>
+        <polyline class="trace series-0" points="0.0,2.0 133.33,56.0 222.22,92.0 311.11,128.0 400.0,164.0"/>
+        <circle class="sample series-0" data-item="0" cx="0.0" cy="2.0" r="4.7"/>
+        <circle class="sample series-0" data-item="1" cx="133.33" cy="56.0" r="4.7"/>
+        <circle class="sample series-0" data-item="2" cx="222.22" cy="92.0" r="4.7"/>
+        <circle class="sample series-0" data-item="3" cx="311.11" cy="128.0" r="4.7"/>
+        <circle class="sample series-0" data-item="4" cx="400.0" cy="164.0" r="4.7"/>
+        <polyline class="trace series-2" points="0.0,7.4 133.33,20.0 222.22,36.2 311.11,70.4 400.0,131.6"/>
+        <circle class="sample series-2" data-item="0" cx="0.0" cy="7.4" r="3.0"/>
+        <circle class="sample series-2" data-item="1" cx="133.33" cy="20.0" r="3.0"/>
+        <circle class="sample series-2" data-item="2" cx="222.22" cy="36.2" r="3.0"/>
+        <circle class="sample series-2" data-item="3" cx="311.11" cy="70.4" r="3.0"/>
+        <circle class="sample series-2" data-item="4" cx="400.0" cy="131.6" r="3.0"/>
+        <polyline class="trace series-1" points="0.0,27.2 133.33,59.6 222.22,92.0 311.11,128.0 400.0,164.0"/>
+        <circle class="sample series-1" data-item="0" cx="0.0" cy="27.2" r="3.0"/>
+        <circle class="sample series-1" data-item="1" cx="133.33" cy="59.6" r="3.0"/>
+        <circle class="sample series-1" data-item="2" cx="222.22" cy="92.0" r="3.0"/>
+        <circle class="sample series-1" data-item="3" cx="311.11" cy="128.0" r="3.0"/>
+        <circle class="sample series-1" data-item="4" cx="400.0" cy="164.0" r="3.0"/>
+        </svg><div class="ordinate" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+        <div class="cursor-line"></div></div>
+        <div class="plot-keys" role="group" aria-label="Modes removed">
+        <button type="button" style="left:0.00%" data-row="100,86,97" aria-label="0% removed. True coverage 100%, certified bound 86%, nearest-neighbor recall 97%." aria-pressed="false">0%</button>
+        <button type="button" style="left:33.33%" data-row="70,68,90" aria-label="30% removed. True coverage 70%, certified bound 68%, nearest-neighbor recall 90%." aria-pressed="false">30%</button>
+        <button type="button" style="left:55.56%" data-row="50,50,81" aria-label="50% removed. True coverage 50%, certified bound 50%, nearest-neighbor recall 81%." aria-pressed="true">50%</button>
+        <button type="button" style="left:77.78%" data-row="30,30,62" aria-label="70% removed. True coverage 30%, certified bound 30%, nearest-neighbor recall 62%." aria-pressed="false">70%</button>
+        <button type="button" style="left:100.00%" data-row="10,10,28" aria-label="90% removed. True coverage 10%, certified bound 10%, nearest-neighbor recall 28%." aria-pressed="false">90%</button>
+        </div><div class="axis-label">Modes removed</div><figcaption><span>With half the modes removed, nearest-neighbor recall still reached 81%. The mean certified lower bound matched the true coverage of 50%.</span> <small>Table 1 · Means over 12 seeds. Select a point to compare results.</small></figcaption></figure>
     </article>
-    <article class="published-project" id="object-sounds"><a class="project-image paper-image" href="../research/clink-chop-thud/" aria-label="Read about Clink! Chop! Thud!"><img src="../assets/clink-teaser.png" alt="Published project figure showing objects and their interaction sounds." loading="lazy"><span aria-hidden="true">↗</span></a><div class="project-copy"><p class="project-meta">ICCV 2025 · Published <span>·</span> Third author</p><h3><a href="../research/clink-chop-thud/">Clink! Chop! Thud!</a></h3><p class="project-subtitle">Learning Object Sounds from Real-World Interactions</p><p>We use egocentric video and audio to identify the sounding object among candidate regions. I contributed to annotation and feature pipelines, evaluation, and ablation studies.</p><div class="project-links"><a href="../research/clink-chop-thud/">Research details ↗</a><a href="../assets/papers/clink-chop-thud.pdf?v=28464b5153">Paper ↗</a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div></article>
-    <article class="current-project" id="world-models"><div class="current-project-heading"><p class="project-meta">Prof. Bo Zhu’s group · RobotGen Studio</p><h3><a href="../research/world-models/">World Models and Simulation<br>for Robot Learning</a></h3><p class="project-date">Research Assistant · October 2026 — Present</p></div><div class="current-project-copy"><p>I work with Prof. Bo Zhu’s group at Georgia Tech on world models and physics simulation. RobotGen Studio aims to connect scene reconstruction, simulation, task generation, and demonstrations to support interactive environments and training data for robot learning.</p><p>My current focus is terrain generation and scenario search: systematically varying slope, surface roughness, and obstacle layout to find informative navigation failures. I am reviewing related work and designing initial experiments. I plan to connect this work with the group’s desert simulator and study how searched scenarios can support model evaluation, navigation, and training.</p><div class="project-links"><a href="../research/world-models/">Research details ↗</a></div></div></article>
+    <article class="current-project" id="world-models">
+      <div class="project-copy">
+        <p class="project-meta">Prof. Bo Zhu’s group · RobotGen Studio</p>
+        <h3><a href="../research/world-models/index.html">World models for rover navigation</a></h3>
+        <p class="project-subtitle">Does less wheel slip mean a rover sinks less?</p>
+        <p>I extended our lab’s six-wheel simulator so that each grain can move, spin and push back against the wheels. In paired simulations, adding rolling resistance reduced slip under both Earth and Mars gravity. The wheels sank less under Earth gravity and deeper under Mars gravity.</p>
+        <div class="project-links"><a href="../research/world-models/index.html">Explore the experiment <span aria-hidden="true">↗</span></a></div>
+        <p class="project-date">Research Assistant · October 2026 – present</p>
+      </div>
+      <figure class="rover-figure"><a href="../research/world-models/index.html" aria-label="Read about the rover experiments"><img src="../assets/research/sand-rover.webp" width="981" height="920" alt="A six-wheeled rover on a simulated bed of sand grains" loading="lazy" decoding="async"></a>
+        <figcaption>Six wheels on a 16 × 16 m bed of 510,722 simulated particles.</figcaption>
+      </figure>
+    </article>
+
+    <article class="published-project" id="object-sounds"><a class="project-image paper-image" href="../research/clink-chop-thud/index.html" aria-label="Read about Clink! Chop! Thud!"><img src="../assets/clink-teaser.png" alt="Published project figure showing objects and their interaction sounds." loading="lazy"><span aria-hidden="true">↗</span></a><div class="project-copy"><p class="project-meta">ICCV 2025 · Published <span>·</span> Third author</p><h3><a href="../research/clink-chop-thud/index.html">Clink! Chop! Thud!</a></h3><p class="project-subtitle">Learning Object Sounds from Real-World Interactions</p><p>Which object made that sound? I helped build the annotation and feature pipelines and ran evaluations and ablations. Our model improved top-1 accuracy over fine-tuned SoundingActions by 8.6 percentage points on EPIC-KITCHENS and 8.8 on Ego4D.</p><div class="project-links"><a href="../research/clink-chop-thud/index.html">Research details ↗</a><a href="../assets/papers/clink-chop-thud.pdf?v=28464b5153">Paper ↗</a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div></article>
     <article class="forecasting-summary" id="forecasting"><div><p class="project-meta">Research experience · Aug 2025 — Aug 2026</p><h3>Probabilistic renewable-energy forecasting</h3></div><div><p>I developed wind and solar forecasts with domain-informed deep models, connecting generation uncertainty to dispatch and power-market decisions.</p><p class="forecast-methods">Methods include Transformer/DKFormer models, ARIMA and SVM baselines, spatiotemporal weather features, ensembles, and Bayesian model combination.</p></div></article>
   </section>
 
 
   <section class="about section-wrap" id="about" aria-labelledby="about-title">
     <div class="section-heading"><h2 id="about-title">Background<span>.</span></h2><a class="inline-link" href="../assets/Haozheng_Pei_CV.pdf?v=fd47d78d3b">Full CV <span aria-hidden="true">↗</span></a></div>
-    <div class="background-profile"><figure class="background-portrait"><a class="profile-photo-link" href="../assets/photos/haozheng-portrait.jpg" data-photo data-caption="Haozheng Pei"><img src="../assets/photos/haozheng-portrait.jpg" alt="Haozheng Pei" width="2587" height="3621" loading="lazy" decoding="async"></a></figure><div class="background-grid"><div><p class="small-label">Education</p><h3>Georgia Institute<br>of Technology</h3><p>B.S. Mathematics<br>B.S. Industrial and Systems Engineering</p><p class="muted">Expected July 2027 · GPA 3.77 / 4.00<br>Artificial Intelligence and Operations Research</p></div><div><p class="small-label">Teaching</p><h3>Undergraduate teaching</h3><p>Georgia Tech<br>Including ISyE 3030: Basic Statistical Methods</p><p class="muted">August 2025 — Present<br>100+ students across five semesters.</p></div></div></div>
+    <div class="background-profile"><figure class="background-portrait"><a class="profile-photo-link" href="../assets/photos/haozheng-portrait.jpg" data-photo data-caption="Haozheng Pei"><img src="../assets/photos/haozheng-360.webp" srcset="../assets/photos/haozheng-360.webp 360w, ../assets/photos/haozheng-720.webp 720w" sizes="(max-width: 760px) 160px, 235px" alt="Haozheng Pei" width="2587" height="3621" loading="lazy" decoding="async"></a></figure><div class="background-grid"><div><p class="small-label">Education</p><h3>Georgia Institute<br>of Technology</h3><p>B.S. Mathematics<br>B.S. Industrial and Systems Engineering</p><p class="muted">Expected July 2027 · GPA 3.77 / 4.00<br>Artificial Intelligence and Operations Research</p></div><div><p class="small-label">Teaching</p><h3>Undergraduate teaching</h3><p>Georgia Tech<br>Including ISyE 3030: Basic Statistical Methods</p><p class="muted">August 2025 — Present<br>100+ students across five semesters.</p></div></div></div>
     <div class="experience-list"><div class="experience-label">Previously</div><article><span class="date">May — Aug 2026</span><h3>UnionPay Advisors</h3><p>Data Science Intern · Shanghai</p><p class="muted">Credit-default modeling, feature engineering, and stability analysis.</p></article><article><span class="date">Feb — Apr 2025</span><h3>Hyde Park Investment Service</h3><p>Quantitative Research Intern · New York</p><p class="muted">News sentiment and macroeconomic data for gold-price forecasting.</p></article></div>
     <div class="about-bottom"><p>Python, C++, Java, R · PyTorch, NumPy, SciPy, Pandas · LaTeX, Git</p><a href="../academic/index.html">More research and background <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -128,7 +184,7 @@
       <article class="cycling-story cycling-event" id="cycling"><div class="cycling-intro"><h3>Cycling</h3><p>Back home in Beijing, I loved riding to Tiananmen and taking the uphill routes. I haven’t kept up cycling in the U.S., and I miss it.</p></div><div class="cycling-gallery"><div class="cycling-photo-strip"><figure class="cycling-action"><a href="../assets/photos/cycling-xiamen-ride.jpg" data-photo data-caption="Cycling at Giro d’Italia China in Xiamen"><img src="../assets/photos/cycling-xiamen-ride.jpg" alt="Cycling at Giro d’Italia China in Xiamen" width="1086" height="724" loading="lazy" decoding="async"></a></figure><figure class="cycling-event-portrait"><a href="../assets/photos/cycling-xiamen-portrait.jpg" data-photo data-caption="Me in my pink cycling jersey"><img src="../assets/photos/cycling-xiamen-portrait.jpg" alt="Me in my pink cycling jersey" width="768" height="1024" loading="lazy" decoding="async"></a></figure><figure class="cycling-candid"><a href="../assets/photos/cycling-xiamen-candid.jpg" data-photo data-caption="At the cycling event in Xiamen"><img src="../assets/photos/cycling-xiamen-candid.jpg" alt="At the cycling event in Xiamen" width="1086" height="724" loading="lazy" decoding="async"></a></figure></div><p class="cycling-caption">Giro d’Italia China · Xiamen</p><details class="cycling-album"><summary>Earlier rides <span aria-hidden="true">+</span></summary><div class="cycling-archive"><figure class=""><a href="../assets/photos/cycling-beijing.jpg" data-photo data-caption="Cycling in Beijing"><img src="../assets/photos/cycling-beijing.jpg" alt="Cycling in Beijing" width="1024" height="768" loading="lazy" decoding="async"></a><figcaption>Cycling in Beijing</figcaption></figure><figure class=""><a href="../assets/photos/cycling-bike.jpg" data-photo data-caption="My bike"><img src="../assets/photos/cycling-bike.jpg" alt="My bike" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>My bike</figcaption></figure></div></details></div></article>
       <article class="dog-story" id="harvard-yale"><div class="dog-intro"><div class="story-copy"><p class="small-label">My two brothers</p><h3>Harvard <em>&amp;</em> Yale.</h3><p>Harvard is the lively one.<br>Yale is the easygoing one.</p></div><details class="dog-story-detail"><summary>About those names <span aria-hidden="true">+</span></summary><div class="details-body"><p>I joke that I’m not applying to Harvard or Yale University to keep my relationship with these two intact.</p></div></details></div><div class="dog-photos"><figure class=""><a href="../assets/photos/harvard.jpg" data-photo data-caption="Harvard"><img src="../assets/photos/harvard.jpg" alt="Harvard wearing thin-framed glasses" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>Harvard</figcaption></figure><figure class=""><a href="../assets/photos/yale.jpg" data-photo data-caption="Yale"><img src="../assets/photos/yale.jpg" alt="Yale wearing green glasses" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>Yale</figcaption></figure></div><details class="dog-album"><summary>More photos <span aria-hidden="true">+</span></summary><div class="dog-snapshots"><figure class=""><a href="../assets/photos/huskies-puppies.jpeg" data-photo data-caption="As puppies"><img src="../assets/photos/huskies-puppies.jpeg" alt="The two huskies as puppies" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>As puppies</figcaption></figure><figure class=""><a href="../assets/photos/husky-helmet-side.jpeg" data-photo data-caption="Trying the helmet"><img src="../assets/photos/husky-helmet-side.jpeg" alt="A husky wearing a cycling helmet, seen from the side" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>Trying the helmet</figcaption></figure><figure class=""><a href="../assets/photos/husky-helmet-front.jpeg" data-photo data-caption="One more"><img src="../assets/photos/husky-helmet-front.jpeg" alt="A husky wearing a cycling helmet, seen from the front" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>One more</figcaption></figure></div></details></article>
     </div>
-    <div class="sports-row"><div><p class="small-label">These days</p><h3>Tennis &amp; badminton.</h3></div><p>I grew up playing basketball, swimming, and practicing taekwondo. I was also on my school’s flag football team. At Georgia Tech, I’ve gravitated toward racket sports.</p><div class="racket-mark" aria-hidden="true"><svg viewBox="0 0 130 130" fill="none"><ellipse cx="72" cy="46" rx="26" ry="36" transform="rotate(35 72 46)" stroke="currentColor" stroke-width="2"/><path d="M52 69 24 110m23-36 8 6M49 30l38 26M43 42l37 26M54 18l39 27M64 15 44 57M79 20 53 67M91 31 68 74" stroke="currentColor" stroke-width="1"/><circle cx="104" cy="96" r="12" stroke="currentColor" stroke-width="2"/><path d="M94 89q12 7 17 13" stroke="currentColor"/></svg></div></div>
+    <div class="sports-row" id="sports"><div><p class="small-label">These days</p><h3>Tennis &amp; badminton.</h3></div><p>I grew up playing basketball, swimming, and practicing taekwondo. I was also on my school’s flag football team. At Georgia Tech, I’ve gravitated toward racket sports.</p><div class="racket-mark" aria-hidden="true"><svg viewBox="0 0 130 130" fill="none"><ellipse cx="72" cy="46" rx="26" ry="36" transform="rotate(35 72 46)" stroke="currentColor" stroke-width="2"/><path d="M52 69 24 110m23-36 8 6M49 30l38 26M43 42l37 26M54 18l39 27M64 15 44 57M79 20 53 67M91 31 68 74" stroke="currentColor" stroke-width="1"/><circle cx="104" cy="96" r="12" stroke="currentColor" stroke-width="2"/><path d="M94 89q12 7 17 13" stroke="currentColor"/></svg></div></div>
 <div class="sports-photos"><figure class="sports-main"><a href="../assets/photos/tennis-court.jpg" data-photo data-caption="Evening on court"><img src="../assets/photos/tennis-court.jpg" alt="A tennis court in the evening" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>Evening on court</figcaption></figure><div class="sports-details"><figure class=""><a href="../assets/photos/tennis-racket.jpg" data-photo data-caption="Tennis"><img src="../assets/photos/tennis-racket.jpg" alt="A tennis racket on the court" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>Tennis</figcaption></figure><figure class=""><a href="../assets/photos/badminton.jpg" data-photo data-caption="Badminton"><img src="../assets/photos/badminton.jpg" alt="Three badminton rackets on court" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Badminton</figcaption></figure></div></div>
     <p class="games-note">I also enjoy <span>poker</span>, <span>CS:GO</span>, and <span>Civilization VI</span>.</p>
   </section>

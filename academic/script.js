@@ -18,6 +18,13 @@
       toggle.focus();
     }
   });
-  const desktop = window.matchMedia('(min-width: 521px)');
+  window.addEventListener('pageshow', () => setOpen(false));
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!toggle.contains(event.target) && !navigation.contains(event.target)) setOpen(false);
+  });
+  const desktop = window.matchMedia('(min-width: 921px)');
   desktop.addEventListener('change', () => setOpen(false));
 })();

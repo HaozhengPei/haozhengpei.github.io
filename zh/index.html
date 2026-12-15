@@ -5,13 +5,13 @@
   <meta name="theme-color" content="#090c12">
   <link rel="icon" href="../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="preload" href="../assets/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../expressive/styles.css?v=fda8a33706">
-  <link rel="stylesheet" href="../assets/chinese-typography.css?v=bfa7ea91b0">
-  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2?v=ec88938d84" as="font" type="font/woff2" crossorigin>
-  <script src="../expressive/site.js?v=41e77ef2ca" defer></script><script src="../expressive/hero.js?v=54f05e9cb5" defer></script>
-  <script src="../language.js?v=802c5b58a4" defer></script>
-  <link rel="stylesheet" href="../assets/photo-viewer.css?v=28ba1ac8b4">
-  <script src="../assets/photo-viewer.js?v=dce5b9a9ef" defer></script>
+  <link rel="stylesheet" href="../expressive/styles.css?v=c9a2252018">
+  <link rel="stylesheet" href="../assets/chinese-typography.css?v=159bc7e25a">
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2?v=a84f7715f9" as="font" type="font/woff2" crossorigin>
+  <script src="../expressive/site.js?v=ee36bbf114" defer></script><script src="../expressive/hero.js?v=f52e2d9da3" defer></script>
+  <script src="../language.js?v=0a4f449db2" defer></script>
+  <link rel="stylesheet" href="../assets/photo-viewer.css?v=d3879f49c6">
+  <script src="../assets/photo-viewer.js?v=d9984de01e" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>裴浩正 Haozheng Pei | 佐治亚理工学院</title>
   <meta name="description" content="裴浩正（Haozheng Pei），佐治亚理工学院数学、工业与系统工程本科生。这里有我的研究工作、论文、学术简历与联系方式。">
@@ -70,7 +70,8 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <a class="wordmark" href="#home" aria-label="裴浩正，首页">HP<span>✦</span></a>
-  <nav aria-label="主导航"><a href="#research">研究</a><a href="#about">经历</a><a href="#life">生活</a></nav>
+  <button type="button" hidden class="menu-toggle" aria-label="菜单" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
+  <nav id="primary-nav" aria-label="主导航"><a href="#research">研究</a><a href="#about">经历</a><a href="#life">生活</a><a class="nav-contact" href="#contact">联系</a></nav>
   <a class="language-switch" href="../index.html" lang="en" hreflang="en" aria-label="Switch to English">English</a>
   <a class="academic-switch" href="academic/index.html">学术版 <span aria-hidden="true">↗</span></a>
 </header>
@@ -80,33 +81,88 @@
       <div class="hero-identity"><p class="hello">你好，我是</p>
       <h1 id="name">裴浩正</h1></div>
       <p class="hero-location">家在北京 · 现居亚特兰大</p>
-      <p class="hero-intro">我是佐治亚理工学院的本科生，研究如何用有限样本，可靠地判断<strong>生成模型覆盖了什么、遗漏了什么</strong>。</p>
-      <p class="hero-research">我也在 Bo Zhu 教授课题组研究世界模型与物理仿真，从地形生成和导航场景搜索入手。</p>
-      <p class="hero-personal">平时喜欢打网球和羽毛球，还有两个哈士奇兄弟：<a href="#harvard-yale">哈佛和耶鲁</a>。</p>
-      <a class="hero-cta" href="#research">我的研究 <span aria-hidden="true">↘</span></a>
+      <p class="hero-intro">我在佐治亚理工学院读本科，研究如何判断<a href="#mode-recall">生成模型漏掉了什么</a>。我也在用六轮车做沙地仿真，探索<a href="#world-models">世界模型</a>如何预测车轮打滑和下陷。</p>
+      <p class="hero-personal">平时我喜欢打网球和羽毛球。家里的两只哈士奇，<a href="#harvard-yale">哈佛和耶鲁</a>，是我的两个兄弟。</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#research">我的研究 <span aria-hidden="true">↓</span></a>
+        <a href="../assets/Haozheng_Pei_CV_ZH.pdf?v=c716325816" target="_blank" rel="noopener">简历 <span aria-hidden="true">↗</span></a>
+        <a href="mailto:hpei8@gatech.edu">邮件 <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/haozheng-pei/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="ambient-visual" aria-hidden="true">
       <div class="hero-art" id="hero-art"><img id="hero-fallback" src="../assets/ambient-poster.svg?v=1871c17252" alt=""><canvas id="hero-canvas"></canvas></div>
     </div>
     <button type="button" class="ambient-toggle" id="motion-toggle" aria-label="暂停背景动画" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span></button>
-    <div class="hero-bottom"><span>数学 · 工业与系统工程</span><div><a href="../assets/Haozheng_Pei_CV_ZH.pdf?v=c716325816">中文简历 ↗</a><a href="https://www.linkedin.com/in/haozheng-pei/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#contact">邮箱 ↘</a></div></div>
+
   </section>
 
   <section class="research section-wrap" id="research" aria-labelledby="research-title">
     <div class="section-heading"><h2 id="research-title">研究</h2><p>生成模型、世界模型与视听学习。</p></div>
     <article class="lead-project" id="mode-recall">
-      <div class="lead-copy"><p class="project-meta">第一作者 <span>·</span> ICLR 2027 · 审稿中</p><h3>生成模型的<br>模式覆盖率认证</h3><p class="project-subtitle">考虑标签器误差的有限样本保证</p><p class="paper-authors" lang="en"><strong>Haozheng Pei</strong><sup>1</sup>, Jian Xu<sup>2</sup></p><p class="paper-affiliations"><sup>1</sup> 佐治亚理工学院 <span aria-hidden="true">·</span> <sup>2</sup> RIKEN</p><p>当分类器本身会出错时，如何判断生成模型是否覆盖了某个模式？我提出了有限样本认证框架，逐个判断模式的生成概率是否达到阈值、低于阈值，或证据不足。</p><p class="research-scope">统计保证以标签器的误差界在生成数据上仍然成立为前提。</p><p class="project-date">2026 年 5 月至今</p></div>
-      <figure class="mode-art paper-evidence"><div class="paper-figure-frame"><img src="../assets/research/mode-recall-coverage.png" alt="StackedMNIST 实验：随着模式移除比例增加，认证下界随真实覆盖率变化，最近邻召回率持续高估。" width="1100" height="800" loading="lazy"></div><figcaption>论文图 7 · 1,000 个模式，每个移除比例运行 12 个随机种子。</figcaption></figure>
+      <div class="lead-copy"><p class="project-meta">第一作者 <span>·</span> ICLR 2027 · 审稿中</p><h3>生成模型的<br>模式覆盖率认证</h3><p class="project-subtitle">考虑标签器误差的有限样本保证</p><p class="paper-authors" lang="en"><strong>Haozheng Pei</strong><sup>1</sup>, Jian Xu<sup>2</sup></p><p class="paper-affiliations"><sup>1</sup> 佐治亚理工学院 <span aria-hidden="true">·</span> <sup>2</sup> RIKEN</p><p>生成了一批图片，却始终没看到某个数字组合。是模型很少生成它，还是我们抽的样本太少？我设计了一种统计检验，判断每个模式的生成概率是否达到指定阈值。证据不足时，检验会给出“无法确定”的结果。</p><p class="research-scope">分类器可以出错，前提是它在生成数据上的误差仍在给定范围内。</p><p class="project-date">2026 年 5 月至今</p></div>
+      <figure class="coverage" aria-label="StackedMNIST · 1,000 个模式">
+        <div class="coverage-top"><span>StackedMNIST · 1,000 个模式</span><span class="chart-readout" aria-live="polite">移除 50%</span></div>
+        <div class="metrics">
+        <div class="metric series-0"><span>真实覆盖率</span><strong>50%</strong></div>
+        <div class="metric series-1"><span>认证下界</span><strong>50%</strong></div>
+        <div class="metric series-2"><span>近邻召回率</span><strong>81%</strong></div>
+        </div><div class="plot"><svg viewBox="0 0 400 185" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 182.0h400" class="grid-line"/>
+        <path d="M0 137.0h400" class="grid-line"/>
+        <path d="M0 92.0h400" class="grid-line"/>
+        <path d="M0 47.0h400" class="grid-line"/>
+        <path d="M0 2.0h400" class="grid-line"/>
+        <polyline class="trace series-0" points="0.0,2.0 133.33,56.0 222.22,92.0 311.11,128.0 400.0,164.0"/>
+        <circle class="sample series-0" data-item="0" cx="0.0" cy="2.0" r="4.7"/>
+        <circle class="sample series-0" data-item="1" cx="133.33" cy="56.0" r="4.7"/>
+        <circle class="sample series-0" data-item="2" cx="222.22" cy="92.0" r="4.7"/>
+        <circle class="sample series-0" data-item="3" cx="311.11" cy="128.0" r="4.7"/>
+        <circle class="sample series-0" data-item="4" cx="400.0" cy="164.0" r="4.7"/>
+        <polyline class="trace series-2" points="0.0,7.4 133.33,20.0 222.22,36.2 311.11,70.4 400.0,131.6"/>
+        <circle class="sample series-2" data-item="0" cx="0.0" cy="7.4" r="3.0"/>
+        <circle class="sample series-2" data-item="1" cx="133.33" cy="20.0" r="3.0"/>
+        <circle class="sample series-2" data-item="2" cx="222.22" cy="36.2" r="3.0"/>
+        <circle class="sample series-2" data-item="3" cx="311.11" cy="70.4" r="3.0"/>
+        <circle class="sample series-2" data-item="4" cx="400.0" cy="131.6" r="3.0"/>
+        <polyline class="trace series-1" points="0.0,27.2 133.33,59.6 222.22,92.0 311.11,128.0 400.0,164.0"/>
+        <circle class="sample series-1" data-item="0" cx="0.0" cy="27.2" r="3.0"/>
+        <circle class="sample series-1" data-item="1" cx="133.33" cy="59.6" r="3.0"/>
+        <circle class="sample series-1" data-item="2" cx="222.22" cy="92.0" r="3.0"/>
+        <circle class="sample series-1" data-item="3" cx="311.11" cy="128.0" r="3.0"/>
+        <circle class="sample series-1" data-item="4" cx="400.0" cy="164.0" r="3.0"/>
+        </svg><div class="ordinate" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+        <div class="cursor-line"></div></div>
+        <div class="plot-keys" role="group" aria-label="移除比例">
+        <button type="button" style="left:0.00%" data-row="100,86,97" aria-label="移除 0%，真实覆盖率 100%，认证下界 86%，近邻召回率 97%。" aria-pressed="false">0%</button>
+        <button type="button" style="left:33.33%" data-row="70,68,90" aria-label="移除 30%，真实覆盖率 70%，认证下界 68%，近邻召回率 90%。" aria-pressed="false">30%</button>
+        <button type="button" style="left:55.56%" data-row="50,50,81" aria-label="移除 50%，真实覆盖率 50%，认证下界 50%，近邻召回率 81%。" aria-pressed="true">50%</button>
+        <button type="button" style="left:77.78%" data-row="30,30,62" aria-label="移除 70%，真实覆盖率 30%，认证下界 30%，近邻召回率 62%。" aria-pressed="false">70%</button>
+        <button type="button" style="left:100.00%" data-row="10,10,28" aria-label="移除 90%，真实覆盖率 10%，认证下界 10%，近邻召回率 28%。" aria-pressed="false">90%</button>
+        </div><div class="axis-label">移除比例</div><figcaption><span>移除一半模式后，近邻召回率仍有 81%。此时认证下界的均值为 50%，与真实覆盖率一致。</span> <small>数据选自表 1，每组取 12 个随机种子的均值。点选图中数据可查看各组结果。</small></figcaption></figure>
     </article>
-    <article class="published-project" id="object-sounds"><a class="project-image paper-image" href="research/clink-chop-thud/" aria-label="阅读 Clink! Chop! Thud! 研究详情"><img src="../assets/clink-teaser.png" alt="Clink! Chop! Thud! 论文示意图：从物体交互中识别发声物体。" loading="lazy"><span aria-hidden="true">↗</span></a><div class="project-copy"><p class="project-meta">ICCV 2025 · 已发表 <span>·</span> 第三作者</p><h3><a href="research/clink-chop-thud/">Clink! Chop! Thud!</a></h3><p class="project-subtitle">从真实交互中学习物体的声音</p><p>在第一视角视频中，利用画面和声音，从候选物体中识别真正参与发声的对象。我参与了物体标注与特征处理流程的搭建，以及评估和消融实验。</p><div class="project-links"><a href="research/clink-chop-thud/">研究详情 ↗</a><a href="../assets/papers/clink-chop-thud.pdf?v=28464b5153">论文 PDF ↗</a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">代码 ↗</a></div></div></article>
-    <article class="current-project" id="world-models"><div class="current-project-heading"><p class="project-meta">Bo Zhu 教授课题组 · RobotGen Studio</p><h3><a href="research/world-models/">面向机器人学习的<br>世界模型与仿真</a></h3><p class="project-date">科研助理 · 2026 年 10 月至今</p></div><div class="current-project-copy"><p>我在佐治亚理工学院 Bo Zhu 教授课题组参与世界模型与物理仿真研究。RobotGen Studio 希望将场景重建、物理模拟、任务与操作示范生成连接起来，为机器人学习提供可交互的环境与训练数据。</p><p>我目前从地形生成与场景搜索切入：通过系统地改变坡度、地面起伏和障碍物布局，寻找有助于分析导航问题的场景。现阶段主要梳理文献、设计初步实验，后续计划与组里的沙漠模拟器结合，研究这些场景如何用于模型评估、导航与训练。</p><div class="project-links"><a href="research/world-models/">研究详情 ↗</a></div></div></article>
+    <article class="current-project" id="world-models">
+      <div class="project-copy">
+        <p class="project-meta">Bo Zhu 教授课题组 · RobotGen Studio</p>
+        <h3><a href="research/world-models/index.html">世界模型与六轮车沙地仿真</a></h3>
+        <p class="project-subtitle">车轮打滑少了，车就会陷得浅一点吗？</p>
+        <p>我在组里的六轮车仿真器中搭了一片沙床，逐轮计算沙粒给车轮的力和力矩。实验里，增加沙粒间的滚动阻力后，车轮在两种重力条件下打滑都少了。可在地球重力下，车轮陷得更浅，在火星重力下却陷得更深。</p>
+        <div class="project-links"><a href="research/world-models/index.html">看实验过程 <span aria-hidden="true">↗</span></a></div>
+        <p class="project-date">科研助理 · 2026 年 10 月至今</p>
+      </div>
+      <figure class="rover-figure"><a href="research/world-models/index.html" aria-label="阅读沙地仿真实验"><img src="../assets/research/sand-rover.webp" width="981" height="920" alt="六轮车驶过由颗粒组成的模拟沙床" loading="lazy" decoding="async"></a>
+        <figcaption>这片沙床长宽各 16 米，由 510,722 个模拟颗粒组成。</figcaption>
+      </figure>
+    </article>
+
+    <article class="published-project" id="object-sounds"><a class="project-image paper-image" href="research/clink-chop-thud/index.html" aria-label="阅读 Clink! Chop! Thud! 研究详情"><img src="../assets/clink-teaser.png" alt="Clink! Chop! Thud! 论文示意图：从物体交互中识别发声物体。" loading="lazy"><span aria-hidden="true">↗</span></a><div class="project-copy"><p class="project-meta">ICCV 2025 · 已发表 <span>·</span> 第三作者</p><h3><a href="research/clink-chop-thud/index.html">Clink! Chop! Thud!</a></h3><p class="project-subtitle">从真实交互中学习物体的声音</p><p>一段视频里，到底是哪个物体发出了声音？我参与搭建了标注和特征处理流程，负责模型评估与消融实验。与微调后的 SoundingActions 相比，我们的模型在 EPIC-KITCHENS 和 Ego4D 上的Top-1 准确率分别提高了 8.6 和 8.8 个百分点。</p><div class="project-links"><a href="research/clink-chop-thud/index.html">研究详情 ↗</a><a href="../assets/papers/clink-chop-thud.pdf?v=28464b5153">论文 PDF ↗</a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">代码 ↗</a></div></div></article>
     <article class="forecasting-summary" id="forecasting"><div><p class="project-meta">研究经历 · 2025 年 8 月—2026 年 8 月</p><h3>可再生能源概率预测</h3></div><div><p>我将领域知识融入深度模型，预测风电与光伏发电量及其不确定性，并研究这些不确定性对调度和电力市场决策的影响。</p><p class="forecast-methods">使用 Transformer、DKFormer 等模型，与 ARIMA、SVM 等基线比较，结合气象数据的时空特征、集成学习和贝叶斯模型组合。</p></div></article>
   </section>
 
 
   <section class="about section-wrap" id="about" aria-labelledby="about-title">
     <div class="section-heading"><h2 id="about-title">经历</h2><a class="inline-link" href="../assets/Haozheng_Pei_CV_ZH.pdf?v=c716325816">完整简历 <span aria-hidden="true">↗</span></a></div>
-    <div class="background-profile"><figure class="background-portrait"><a class="profile-photo-link" href="../assets/photos/haozheng-portrait.jpg" data-photo data-caption="裴浩正"><img src="../assets/photos/haozheng-portrait.jpg" alt="裴浩正" width="2587" height="3621" loading="lazy" decoding="async"></a></figure><div class="background-grid"><div><p class="small-label">教育经历</p><h3>佐治亚理工学院</h3><p>数学、工业与系统工程双专业<br>理学学士</p><p class="muted">预计 2027 年 7 月毕业 · GPA 3.77 / 4.00<br>人工智能与运筹学方向</p></div><div><p class="small-label">教学经历</p><h3>本科课程助教</h3><p>佐治亚理工学院<br>课程包括 ISyE 3030（基础统计方法）</p><p class="muted">2025 年 8 月至今<br>累计担任助教 5 学期，辅导过 100 余名学生。</p></div></div></div>
+    <div class="background-profile"><figure class="background-portrait"><a class="profile-photo-link" href="../assets/photos/haozheng-portrait.jpg" data-photo data-caption="裴浩正"><img src="../assets/photos/haozheng-360.webp" srcset="../assets/photos/haozheng-360.webp 360w, ../assets/photos/haozheng-720.webp 720w" sizes="(max-width: 760px) 160px, 235px" alt="裴浩正" width="2587" height="3621" loading="lazy" decoding="async"></a></figure><div class="background-grid"><div><p class="small-label">教育经历</p><h3>佐治亚理工学院</h3><p>数学、工业与系统工程双专业<br>理学学士</p><p class="muted">预计 2027 年 7 月毕业 · GPA 3.77 / 4.00<br>人工智能与运筹学方向</p></div><div><p class="small-label">教学经历</p><h3>本科课程助教</h3><p>佐治亚理工学院<br>课程包括 ISyE 3030（基础统计方法）</p><p class="muted">2025 年 8 月至今<br>累计担任助教 5 学期，辅导过 100 余名学生。</p></div></div></div>
     <div class="experience-list"><div class="experience-label">实习经历</div><article><span class="date">2026 年 5 月—8 月</span><h3>银联智策</h3><p>数据分析实习生 · 上海</p><p class="muted">信用违约预测、特征工程与稳定性分析。</p></article><article><span class="date">2025 年 2 月—4 月</span><h3>Hyde Park Investment Service</h3><p>量化研究实习生 · 纽约</p><p class="muted">结合新闻中的市场情绪和宏观经济数据预测黄金价格。</p></article></div>
     <div class="about-bottom"><p>Python, C++, Java, R · PyTorch, NumPy, SciPy, Pandas · LaTeX, Git</p><a href="academic/index.html">查看学术主页 <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -118,7 +174,7 @@
       <article class="cycling-story cycling-event" id="cycling"><div class="cycling-intro"><h3>骑行</h3><p>以前在北京，我喜欢骑车去天安门遛弯，也喜欢去山里爬坡。来了美国后没再继续骑，还是挺想念的。</p></div><div class="cycling-gallery"><div class="cycling-photo-strip"><figure class="cycling-action"><a href="../assets/photos/cycling-xiamen-ride.jpg" data-photo data-caption="在厦门参加环意大利中国站"><img src="../assets/photos/cycling-xiamen-ride.jpg" alt="在厦门参加环意大利中国站" width="1086" height="724" loading="lazy" decoding="async"></a></figure><figure class="cycling-event-portrait"><a href="../assets/photos/cycling-xiamen-portrait.jpg" data-photo data-caption="穿粉色骑行服的我"><img src="../assets/photos/cycling-xiamen-portrait.jpg" alt="穿粉色骑行服的我" width="768" height="1024" loading="lazy" decoding="async"></a></figure><figure class="cycling-candid"><a href="../assets/photos/cycling-xiamen-candid.jpg" data-photo data-caption="厦门骑行活动现场"><img src="../assets/photos/cycling-xiamen-candid.jpg" alt="厦门骑行活动现场" width="1086" height="724" loading="lazy" decoding="async"></a></figure></div><p class="cycling-caption">环意大利中国站 · 厦门</p><details class="cycling-album"><summary>以前的骑行照片 <span aria-hidden="true">+</span></summary><div class="cycling-archive"><figure class=""><a href="../assets/photos/cycling-beijing.jpg" data-photo data-caption="北京骑行"><img src="../assets/photos/cycling-beijing.jpg" alt="北京骑行" width="1024" height="768" loading="lazy" decoding="async"></a><figcaption>北京骑行</figcaption></figure><figure class=""><a href="../assets/photos/cycling-bike.jpg" data-photo data-caption="我的车"><img src="../assets/photos/cycling-bike.jpg" alt="我的车" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>我的车</figcaption></figure></div></details></div></article>
       <article class="dog-story" id="harvard-yale"><div class="dog-intro"><div class="story-copy"><p class="small-label">我的两个兄弟</p><h3>哈佛 <em>&amp;</em> 耶鲁</h3><p>哈佛很活泼，<br>耶鲁很憨厚。</p></div><details class="dog-story-detail"><summary>关于这两个名字 <span aria-hidden="true">+</span></summary><div class="details-body"><p>为了不影响兄弟感情，哈佛和耶鲁大学我就不申请了。</p></div></details></div><div class="dog-photos"><figure class=""><a href="../assets/photos/harvard.jpg" data-photo data-caption="哈佛"><img src="../assets/photos/harvard.jpg" alt="戴细框眼镜的哈佛" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>哈佛</figcaption></figure><figure class=""><a href="../assets/photos/yale.jpg" data-photo data-caption="耶鲁"><img src="../assets/photos/yale.jpg" alt="戴绿色眼镜的耶鲁" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>耶鲁</figcaption></figure></div><details class="dog-album"><summary>更多照片 <span aria-hidden="true">+</span></summary><div class="dog-snapshots"><figure class=""><a href="../assets/photos/huskies-puppies.jpeg" data-photo data-caption="小时候"><img src="../assets/photos/huskies-puppies.jpeg" alt="小时候的两只哈士奇" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>小时候</figcaption></figure><figure class=""><a href="../assets/photos/husky-helmet-side.jpeg" data-photo data-caption="头盔也试试"><img src="../assets/photos/husky-helmet-side.jpeg" alt="戴着自行车头盔的哈士奇侧面照" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>头盔也试试</figcaption></figure><figure class=""><a href="../assets/photos/husky-helmet-front.jpeg" data-photo data-caption="再来一张"><img src="../assets/photos/husky-helmet-front.jpeg" alt="戴着自行车头盔的哈士奇正面照" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>再来一张</figcaption></figure></div></details></article>
     </div>
-    <div class="sports-row"><div><p class="small-label">现在常打的球</p><h3>网球和羽毛球</h3></div><p>从小就喜欢运动：篮球、游泳、跆拳道都练过。中学时在校队打腰旗橄榄球，上大学后主要打网球和羽毛球。</p><div class="racket-mark" aria-hidden="true"><svg viewbox="0 0 130 130" fill="none"><ellipse cx="72" cy="46" rx="26" ry="36" transform="rotate(35 72 46)" stroke="currentColor" stroke-width="2"></ellipse><path d="M52 69 24 110m23-36 8 6M49 30l38 26M43 42l37 26M54 18l39 27M64 15 44 57M79 20 53 67M91 31 68 74" stroke="currentColor" stroke-width="1"></path><circle cx="104" cy="96" r="12" stroke="currentColor" stroke-width="2"></circle><path d="M94 89q12 7 17 13" stroke="currentColor"></path></svg></div></div>
+    <div class="sports-row" id="sports"><div><p class="small-label">现在常打的球</p><h3>网球和羽毛球</h3></div><p>从小就喜欢运动：篮球、游泳、跆拳道都练过。中学时在校队打腰旗橄榄球，上大学后主要打网球和羽毛球。</p><div class="racket-mark" aria-hidden="true"><svg viewbox="0 0 130 130" fill="none"><ellipse cx="72" cy="46" rx="26" ry="36" transform="rotate(35 72 46)" stroke="currentColor" stroke-width="2"></ellipse><path d="M52 69 24 110m23-36 8 6M49 30l38 26M43 42l37 26M54 18l39 27M64 15 44 57M79 20 53 67M91 31 68 74" stroke="currentColor" stroke-width="1"></path><circle cx="104" cy="96" r="12" stroke="currentColor" stroke-width="2"></circle><path d="M94 89q12 7 17 13" stroke="currentColor"></path></svg></div></div>
 <div class="sports-photos"><figure class="sports-main"><a href="../assets/photos/tennis-court.jpg" data-photo data-caption="球场上的傍晚"><img src="../assets/photos/tennis-court.jpg" alt="傍晚的网球场" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>球场上的傍晚</figcaption></figure><div class="sports-details"><figure class=""><a href="../assets/photos/tennis-racket.jpg" data-photo data-caption="网球"><img src="../assets/photos/tennis-racket.jpg" alt="网球场上的球拍" width="768" height="1024" loading="lazy" decoding="async"></a><figcaption>网球</figcaption></figure><figure class=""><a href="../assets/photos/badminton.jpg" data-photo data-caption="羽毛球"><img src="../assets/photos/badminton.jpg" alt="羽毛球场上的三支球拍" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>羽毛球</figcaption></figure></div></div>
     <p class="games-note">闲下来也玩 <span>Poker</span>、<span>CS:GO</span> 和 <span>《文明 VI》</span>。</p>
   </section>
