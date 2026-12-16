@@ -6,12 +6,14 @@
   <link rel="icon" href="../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="preload" href="../assets/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../expressive/styles.css?v=c9a2252018">
-  <link rel="stylesheet" href="../assets/chinese-typography.css?v=a0eb47d8e8">
-  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2?v=39885f141f" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/chinese-typography.css?v=58bbdf8a82">
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2?v=bd09c2b50c" as="font" type="font/woff2" crossorigin>
   <script src="../expressive/site.js?v=f626d01e47" defer></script><script src="../expressive/hero.js?v=f52e2d9da3" defer></script>
   <script src="../language.js?v=fbbb8c1384" defer></script>
   <link rel="stylesheet" href="../assets/photo-viewer.css?v=d3879f49c6">
   <script src="../assets/photo-viewer.js?v=d9984de01e" defer></script>
+  <link rel="stylesheet" href="../assets/rover-video.css?v=3a9dc74fac">
+  <script src="../assets/rover-video.js?v=a725baafcd" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>裴浩正 Haozheng Pei | 佐治亚理工学院</title>
   <meta name="description" content="裴浩正（Haozheng Pei），佐治亚理工学院数学、工业与系统工程本科生。这里有我的研究工作、论文、学术简历与联系方式。">
@@ -150,8 +152,19 @@
         <div class="project-links"><a href="research/world-models/index.html">看实验过程 <span aria-hidden="true">↗</span></a></div>
         <p class="project-date">科研助理 · 2026 年 10 月至今</p>
       </div>
-      <figure class="rover-figure"><a href="research/world-models/index.html" aria-label="阅读沙地仿真实验"><img src="../assets/research/sand-rover.webp" width="981" height="920" alt="六轮车驶过由颗粒组成的模拟沙床" loading="lazy" decoding="async"></a>
-        <figcaption>这片沙床长宽各 16 米，由 510,722 个模拟颗粒组成。</figcaption>
+      <figure class="rover-film rover-figure" data-rover>
+        <div class="rover-frame">
+          <video id="rover-player" width="1280" height="720" playsinline controls preload="none" poster="../assets/research/rover-film.webp" aria-label="六轮车沙地仿真" aria-describedby="rover-caption">
+            <source media="(max-width: 760px)" src="../assets/research/rover-sand-720.mp4" type="video/mp4">
+            <source src="../assets/research/rover-sand-1080.mp4" type="video/mp4">
+            <a href="../assets/research/rover-sand-720.mp4">打开视频文件</a>
+          </video>
+          <button class="rover-start" type="button" aria-label="播放六轮车沙地仿真，时长 16 秒" aria-controls="rover-player" hidden>
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L21 11a1.15 1.15 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.15Z"/></svg>0:16</span>
+          </button>
+        </div>
+        <figcaption id="rover-caption">沙床长宽各 16 米，由 510,722 个模拟颗粒组成。</figcaption>
+        <a class="rover-fallback" href="../assets/research/rover-sand-720.mp4">打开视频文件 ↗</a>
       </figure>
     </article>
 

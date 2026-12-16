@@ -11,6 +11,8 @@
   <script src="language.js?v=fbbb8c1384" defer></script>
   <link rel="stylesheet" href="assets/photo-viewer.css?v=d3879f49c6">
   <script src="assets/photo-viewer.js?v=d9984de01e" defer></script>
+  <link rel="stylesheet" href="assets/rover-video.css?v=3a9dc74fac">
+  <script src="assets/rover-video.js?v=a725baafcd" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>Haozheng Pei (裴浩正) | Georgia Tech</title>
   <meta name="description" content="Haozheng Pei (裴浩正), a Georgia Tech undergraduate in Mathematics and Industrial and Systems Engineering. Research, publications, CV, and contact.">
@@ -160,8 +162,19 @@
         <div class="project-links"><a href="research/world-models/index.html">Explore the experiment <span aria-hidden="true">↗</span></a></div>
         <p class="project-date">Research Assistant · October 2026 – present</p>
       </div>
-      <figure class="rover-figure"><a href="research/world-models/index.html" aria-label="Read about the rover experiments"><img src="assets/research/sand-rover.webp" width="981" height="920" alt="A six-wheeled rover on a simulated bed of sand grains" loading="lazy" decoding="async"></a>
-        <figcaption>Six wheels on a 16 × 16 m bed of 510,722 simulated particles.</figcaption>
+      <figure class="rover-film rover-figure" data-rover>
+        <div class="rover-frame">
+          <video id="rover-player" width="1280" height="720" playsinline controls preload="none" poster="assets/research/rover-film.webp" aria-label="Six-wheel rover simulation on sand" aria-describedby="rover-caption">
+            <source media="(max-width: 760px)" src="assets/research/rover-sand-720.mp4" type="video/mp4">
+            <source src="assets/research/rover-sand-1080.mp4" type="video/mp4">
+            <a href="assets/research/rover-sand-720.mp4">Open video file</a>
+          </video>
+          <button class="rover-start" type="button" aria-label="Play the rover simulation, 16 seconds" aria-controls="rover-player" hidden>
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L21 11a1.15 1.15 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.15Z"/></svg>0:16</span>
+          </button>
+        </div>
+        <figcaption id="rover-caption">Six wheels on a 16 × 16 m bed of 510,722 simulated particles.</figcaption>
+        <a class="rover-fallback" href="assets/research/rover-sand-720.mp4">Open video file ↗</a>
       </figure>
     </article>
 

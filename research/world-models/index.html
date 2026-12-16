@@ -6,6 +6,8 @@
   <link rel="icon" href="../../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/research-pages.css?v=17132920a8">
   <script src="../../language.js?v=fbbb8c1384" defer></script>
+  <link rel="stylesheet" href="../../assets/rover-video.css?v=3a9dc74fac">
+  <script src="../../assets/rover-video.js?v=a725baafcd" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>World Models and Simulation | Haozheng Pei | Georgia Tech</title>
   <meta name="description" content="Haozheng Pei studies world models for robot learning in Prof. Bo Zhu’s group at Georgia Tech using six-wheel rover simulations on deformable sand.">
@@ -19,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Haozheng Pei">
   <meta property="og:url" content="https://haozhengpei.github.io/research/world-models/">
-  <meta property="og:image" content="https://haozhengpei.github.io/assets/research/sand-rover.webp">
+  <meta property="og:image" content="https://haozhengpei.github.io/assets/research/rover-film.webp">
   <meta property="og:image:alt" content="A six-wheel rover on a simulated bed of sand">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -37,11 +39,32 @@
       <p class="paper-kicker">RobotGen Studio · Ongoing research</p>
       <h1>What should a rover’s world model predict?</h1>
       <p class="paper-role">Research Assistant · Prof. Bo Zhu’s group · Georgia Tech<br>October 2026–present</p>
+    </div><div>
       <p class="paper-deck">A spinning wheel can dig into sand even as the rover moves forward. I use simulations to ask when wheel motion tells us how far the rover will sink, and when we need to model the ground underneath it.</p>
-      <div class="paper-actions"><a href="#questions">See the results <span aria-hidden="true">↓</span></a><a href="../../academic/index.html#world-models">Academic overview <span aria-hidden="true">↗</span></a></div>
+      <div class="paper-actions"><a href="#simulation">Watch simulation <span aria-hidden="true">↓</span></a><a href="#questions">See the results <span aria-hidden="true">↓</span></a><a href="../../academic/index.html#world-models">Academic overview <span aria-hidden="true">↗</span></a></div>
     </div>
-      <figure><img src="../../assets/research/sand-rover.webp" width="981" height="920" alt="A six-wheeled rover on a simulated bed of sand grains" fetchpriority="high"></figure>
     </header>
+    <section id="simulation" aria-label="Rover simulation video">
+      <figure class="rover-film" data-rover>
+        <div class="rover-frame">
+          <video id="rover-player" width="1280" height="720" playsinline controls preload="none" poster="../../assets/research/rover-film.webp" aria-label="Six-wheel rover simulation on sand" aria-describedby="rover-caption">
+            <source media="(max-width: 760px)" src="../../assets/research/rover-sand-720.mp4" type="video/mp4">
+            <source src="../../assets/research/rover-sand-1080.mp4" type="video/mp4">
+            <a href="../../assets/research/rover-sand-720.mp4">Open video file</a>
+          </video>
+          <button class="rover-start" type="button" aria-label="Play the rover simulation, 16 seconds" aria-controls="rover-player" hidden>
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L21 11a1.15 1.15 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.15Z"/></svg>0:16</span>
+          </button>
+        </div>
+        <div class="rover-chapters" role="group" aria-label="Video chapters">
+          <a href="../../assets/research/rover-sand-1080.mp4#t=0" data-seek="0" aria-controls="rover-player"><time datetime="PT0S">0:00</time>Free drive</a>
+          <a href="../../assets/research/rover-sand-1080.mp4#t=4.04" data-seek="4.04" aria-controls="rover-player"><time datetime="PT4.04S">0:04</time>Tethered drive</a>
+          <a href="../../assets/research/rover-sand-1080.mp4#t=10.14" data-seek="10.14" aria-controls="rover-player"><time datetime="PT10.14S">0:10</time>Grain motion</a>
+        </div>
+        <figcaption id="rover-caption">The rover traveled 6.05 m in four seconds of free driving. In a separate two-second run, a tether limited its travel to 0.24 m while the wheels kept turning. The close-up replays that run in slow motion. Redder grains have moved farther from their starting positions.</figcaption>
+        <a class="rover-fallback" href="../../assets/research/rover-sand-720.mp4">Open video file ↗</a>
+      </figure>
+    </section>
     <section class="paper-section" id="approach">
       <h2>Modeling the ground beneath each wheel</h2><p>I started with the six-wheel vehicle in our group’s Dessertic simulator. A height field records the shape of the surface. To track how grains move underneath a wheel, I built a three-dimensional sand bed using the discrete element method. Each particle can translate, rotate and exchange forces with its neighbors.</p><p>I wrote CPU and GPU solvers that sum the contact forces and torques on each wheel and feed them back to the chassis. Comparing the solvers wheel by wheel helps me separate numerical differences from changes in the contact model.</p>
     </section>

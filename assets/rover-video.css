@@ -1,0 +1,118 @@
+/* The still and the two encodes use the same 16:9 footprint. */
+.rover-film {
+  margin: 0;
+  min-width: 0;
+  --film-link: var(--blue, #bad3e9);
+}
+.rover-film [hidden] { display: none !important; }
+.rover-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  isolation: isolate;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #17201e;
+}
+.rover-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.rover-start {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 100%;
+  padding: clamp(13px, 2vw, 24px);
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(transparent 60%, rgba(6,13,17,.28));
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.rover-start span {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 15px 0 12px;
+  min-height: 39px;
+  border: 1px solid #fff5;
+  border-radius: 2em;
+  background: rgba(9,19,25,.85);
+  color: #fff;
+  font: 500 13px/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.rover-start svg { width: 16px; height: 16px; fill: currentColor; }
+.rover-start:focus-visible, .rover-frame video:focus-visible {outline: 3px solid #fff; outline-offset: -6px}
+.rover-film .rover-fallback { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--film-link); }
+.current-project .rover-figure .rover-fallback {display:inline-block;background:none;text-decoration:underline}
+.rover-film .rover-chapters {
+  display: flex;
+  column-gap: clamp(20px, 4vw, 50px);
+  row-gap: 2px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding: 0;
+}
+.rover-chapters a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font: 500 14px/1.45 var(--sans);
+  padding: 10px 0;
+  min-height: 44px;
+  text-decoration: none;
+}
+.rover-chapters time {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.rover-chapters a:is([aria-current],:hover,:focus-visible) { color: var(--blue); text-decoration: underline; }
+.rover-paper .rover-film figcaption { font: 400 14px/1.8 var(--sans);color: #4c6070;max-width: 810px;text-wrap: pretty;margin-top: 5px; }
+.rover-paper .rover-film figcaption a { color: var(--blue); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .rover-start span {transition: background-color .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+  .rover-start:hover span { background-color: #101e28; transform: translateY(-2px); }
+}
+@media screen {
+  .rover-paper .paper-header {
+    grid-template-columns: minmax(0, .97fr) minmax(0,1.03fr);
+    gap: clamp(25px, 6vw, 64px);
+    margin: clamp(42px, 5vw, 68px) auto 36px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .rover-paper .paper-header .paper-deck { margin: 0; }
+  .rover-paper .paper-actions { gap: 10px 24px; margin-top: 18px; }
+  .rover-paper #simulation { scroll-margin-top: 4px; }
+  .rover-paper .rover-film { border-bottom: 1px solid var(--line); padding-bottom: 30px; }
+}
+@media screen and (max-width:760px) {
+  .rover-paper .paper-header { grid-template-columns: 1fr; gap: 18px; margin: 33px auto 26px; }
+  .rover-paper #simulation {scroll-margin-top: -12px;}
+  .rover-paper .paper-header .paper-deck {font-size:15px}
+  .rover-paper .paper-header .paper-kicker {margin-bottom: 14px}
+  .rover-paper .paper-role {margin-top: 14px;}
+  .rover-paper .rover-film figcaption {font-size:13px;}
+  .rover-film .rover-chapters {display:grid; grid-template-columns: repeat(3,1fr);gap:10px;}
+  .rover-film .rover-chapters a {font-size:12px;flex-direction:column;gap:3px;align-items:flex-start;padding-block:8px;line-height:1.5}
+  .rover-film .rover-chapters time {font-size:11px}
+  .rover-start span {min-height:35px; font-size:12px;padding-inline:10px 13px;gap:7px}
+}
+@media print {
+  .rover-film .rover-start, .rover-film .rover-fallback, .rover-film .rover-chapters {display:none}
+  .rover-film {break-inside: avoid}
+  .rover-frame {max-width: 420px;margin: 12px auto;}
+}
