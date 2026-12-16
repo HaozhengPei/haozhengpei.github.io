@@ -7,6 +7,7 @@
   const artwork = document.querySelector('.hero-art');
   const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
   const sections = [...document.querySelectorAll('main > section[id]')];
+  const contact = document.getElementById('contact');
   let scrollFrame = 0;
   const updateScroll = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -16,6 +17,7 @@
       if (section.getBoundingClientRect().top <= line) current = section.id;
     }
     if (current === 'travel') current = 'life';
+    if (contact && contact.getBoundingClientRect().top <= innerHeight * .5) current = 'contact';
     for (const link of links) {
       if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

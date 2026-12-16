@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/research-pages.css?v=17132920a8">
-  <script src="../../language.js?v=0a4f449db2" defer></script>
+  <script src="../../language.js?v=fbbb8c1384" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>Clink! Chop! Thud! | Haozheng Pei | Georgia Tech</title>
   <meta name="description" content="Clink! Chop! Thud! learns object sounds from real-world interactions. Haozheng Pei’s contributions to this ICCV 2025 paper, with results, paper, and code.">
@@ -44,7 +44,8 @@
       <p class="paper-role">Third author · Georgia Institute of Technology</p>
       <p class="paper-deck">A sound can tell us which objects are interacting. We study how to connect everyday interaction sounds to the objects that produce them.</p>
       <div class="paper-actions">
-        <a href="../../assets/papers/clink-chop-thud.pdf?v=28464b5153">Read paper ↗</a>
+        <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_Clink_Chop_Thud_-_Learning_Object_Sounds_from_Real-World_Interactions_ICCV_2025_paper.pdf">ICCV PDF ↗</a>
+        <a href="../../assets/papers/clink-chop-thud.pdf?v=28464b5153">arXiv PDF ↗</a>
         <a href="https://clink-chop-thud.github.io/" target="_blank" rel="noopener noreferrer">Project ↗</a>
         <a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">Code &amp; data ↗</a>
       </div>
@@ -54,6 +55,11 @@
       <a href="../../assets/research/clink-results.png" target="_blank" rel="noopener" aria-label="View full-size figure"><img src="../../assets/research/clink-results.png" alt="Four examples of sounding-object detection, comparing video frames, ground-truth object masks, and audio–visual scores for candidate regions." width="1312" height="452"></a>
       <figcaption>Figure 5 from the paper. Each triplet shows the video frame, ground-truth object mask, and audio–visual scores for candidate object regions. Red indicates stronger correspondence; blue indicates weaker correspondence.</figcaption>
     </figure>
+
+    <section class="paper-section" id="contribution">
+      <h2>My contribution</h2>
+      <p>I contributed to the object-mask annotation and feature-processing pipelines, along with comparative evaluation and ablation studies on EPIC-KITCHENS and Ego4D.</p>
+    </section>
 
     <section class="paper-section" id="question">
       <h2>Which object made the sound?</h2>
@@ -74,20 +80,17 @@
       <p>The sounding-object benchmark evaluates 583 clips from EPIC-KITCHENS and 572 from Ego4D, with manually annotated ground-truth objects. A prediction succeeds when the highest-scoring candidate matches a sounding object.</p>
       <div class="table-scroll">
         <table class="results-table">
-          <caption>Top-1 accuracy (%) · Base-model results from Table 2</caption>
+          <caption>Sounding object detection · Top-1 accuracy (%)</caption>
           <thead><tr><th scope="col">Method</th><th scope="col">EPIC-KITCHENS</th><th scope="col">Ego4D</th></tr></thead>
           <tbody>
             <tr><th scope="row">SoundingActions, fine-tuned</th><td>41.0</td><td>35.1</td></tr>
-            <tr><th scope="row">Our base model</th><td><strong>49.6</strong></td><td><strong>43.9</strong></td></tr>
+            <tr><th scope="row">Ours (ICCV)</th><td>49.6</td><td>43.9</td></tr>
+            <tr><th scope="row">Ours++ (arXiv)</th><td><strong>52.8</strong></td><td><strong>44.9</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p>The gains are 8.6 and 8.8 percentage points, respectively. Ablations examine the effects of object masking and slot attention.</p>
-    </section>
-
-    <section class="paper-section" id="contribution">
-      <h2>My contribution</h2>
-      <p>I contributed to the object-mask annotation and feature-processing pipelines, along with comparative evaluation and ablation studies on EPIC-KITCHENS and Ego4D.</p>
+      <p><a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_Clink_Chop_Thud_-_Learning_Object_Sounds_from_Real-World_Interactions_ICCV_2025_paper.pdf#page=7">Table 2 in the ICCV paper</a> reports gains of 8.6 and 8.8 percentage points over fine-tuned SoundingActions on EPIC-KITCHENS and Ego4D.</p>
+      <p><a href="https://arxiv.org/html/2510.02313v1">Table 2 on arXiv</a> also reports Ours++. With the same weights, we averaged predictions across the token orderings used in training. The gains over the same baseline rose to 11.8 and 9.8 points.</p>
     </section>
 
     <section class="paper-section" id="scope">

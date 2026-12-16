@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23203850'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../../academic/styles.css?v=a391a5b9af">
-  <link rel="stylesheet" href="../../assets/chinese-typography.css?v=159bc7e25a">
-  <link rel="preload" href="../../assets/fonts/noto-sans-sc-site.woff2?v=a84f7715f9" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/noto-serif-sc-site.woff2?v=86123ac48c" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../academic/styles.css?v=65adec3e00">
+  <link rel="stylesheet" href="../../assets/chinese-typography.css?v=a0eb47d8e8">
+  <link rel="preload" href="../../assets/fonts/noto-sans-sc-site.woff2?v=39885f141f" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/noto-serif-sc-site.woff2?v=883ebc9f79" as="font" type="font/woff2" crossorigin>
   <script src="../../academic/script.js?v=03cb180b2f" defer></script>
-  <script src="../../language.js?v=0a4f449db2" defer></script>
+  <script src="../../language.js?v=fbbb8c1384" defer></script>
   <link rel="stylesheet" href="../../assets/photo-viewer.css?v=d3879f49c6">
   <script src="../../assets/photo-viewer.js?v=d9984de01e" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
@@ -91,7 +91,8 @@
         <h1 id="name">裴浩正</h1>
         <p class="intro-location">家在北京 · 现居亚特兰大</p>
         <p class="intro-body">我是佐治亚理工学院的本科生，主修数学、工业与系统工程。</p>
-        <p class="intro-body">我研究如何从有限样本中判断扩散模型、流匹配模型漏掉了哪些模式。在 Bo Zhu 教授课题组，我也做沙地仿真，研究机器人在行驶时如何预测地面形变对后续运动的影响。</p>
+        <p class="intro-body">我研究如何从有限样本中判断<a href="#mode-recall">生成模型漏掉了哪些模式</a>，主要关注扩散模型和流匹配模型。在 Bo&nbsp;Zhu 教授的课题组，我用<a href="#world-models">六轮车的沙地仿真</a>研究世界模型需要预测哪些地形变化。</p>
+        <p class="intro-body">我们还研究了如何从视频中找出发声的物体。我参与了数据标注和模型评估，论文发表于 <a href="#object-sounds" class="venue-link">ICCV 2025</a>。</p>
         <p class="intro-personal">平时我喜欢打网球和羽毛球，家里还有两只哈士奇——哈佛和耶鲁，是我的两个兄弟。 <a href="#outside">研究之外 <span aria-hidden="true">↓</span></a></p>
         <div class="intro-links">
           <a href="../../assets/Haozheng_Pei_CV_ZH.pdf?v=c716325816" target="_blank" rel="noopener">学术简历 <span aria-hidden="true">↗</span></a>
@@ -149,9 +150,9 @@
           <h3><a href="../research/clink-chop-thud/index.html">Clink! Chop! Thud!<br>从真实交互中学习物体的声音</a></h3>
           <p class="paper-authors" lang="en">Mengyu Yang, Yiming Chen, <strong>Haozheng Pei</strong>, Siddhant Agarwal, Arun Balajee Vasudevan, James Hays</p>
           <p class="role">第三作者 · 佐治亚理工学院</p>
-          <p>这项研究结合声音和画面，在真实的第一视角视频中判断交互声音来自哪个物体。ICCV 版本在 EPIC-KITCHENS 和 Ego4D 上的发声物体检测 top-1 准确率分别为 49.6% 和 43.9%。</p>
+          <p>这项工作研究如何在第一视角视频中找出发声的物体。按论文的标准评估方式，模型在 EPIC-KITCHENS 和 Ego4D 上的 Top-1 准确率分别为 49.6% 和 43.9%。</p>
           <p>我参与搭建物体级监督所需的数据标注和特征处理流程，并在 EPIC-KITCHENS 和 Ego4D 上进行了模型评估与消融实验。</p>
-          <div class="paper-links"><a href="../../assets/papers/clink-chop-thud.pdf?v=28464b5153" target="_blank" rel="noopener">论文 PDF <span aria-hidden="true">↗</span></a><a href="https://clink-chop-thud.github.io/" target="_blank" rel="noopener">项目主页 <span aria-hidden="true">↗</span></a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener">代码 <span aria-hidden="true">↗</span></a><a href="../research/clink-chop-thud/index.html">研究详情 <span aria-hidden="true">↗</span></a></div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_Clink_Chop_Thud_-_Learning_Object_Sounds_from_Real-World_Interactions_ICCV_2025_paper.pdf" target="_blank" rel="noopener">论文 PDF <span aria-hidden="true">↗</span></a><a href="https://clink-chop-thud.github.io/" target="_blank" rel="noopener">项目主页 <span aria-hidden="true">↗</span></a><a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener">代码 <span aria-hidden="true">↗</span></a><a href="../research/clink-chop-thud/index.html#contribution">我参与的工作 <span aria-hidden="true">↗</span></a></div>
         </article>
 
         <article class="research-item" id="forecasting">

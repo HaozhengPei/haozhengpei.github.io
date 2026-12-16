@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../../../assets/favicon.svg?v=9bde83f793" type="image/svg+xml">
   <link rel="stylesheet" href="../../../assets/research-pages.css?v=17132920a8">
-  <link rel="stylesheet" href="../../../assets/chinese-typography.css?v=159bc7e25a">
-  <script src="../../../language.js?v=0a4f449db2" defer></script>
+  <link rel="stylesheet" href="../../../assets/chinese-typography.css?v=a0eb47d8e8">
+  <script src="../../../language.js?v=fbbb8c1384" defer></script>
   <!-- BEGIN GENERATED SEARCH METADATA -->
   <title>Clink! Chop! Thud! | 裴浩正 Haozheng Pei</title>
   <meta name="description" content="Clink! Chop! Thud! 从真实交互中学习物体的声音。裴浩正参与的 ICCV 2025 论文，介绍个人贡献、实验结果，并提供论文与代码入口。">
@@ -45,7 +45,8 @@
       <p class="paper-role">第三作者 · 佐治亚理工学院</p>
       <p class="paper-deck">听到切菜或物体碰撞的声音时，我们往往能判断哪些物体正在发生交互。这项工作研究如何让模型从第一视角视频中学到这种联系。</p>
       <div class="paper-actions">
-        <a href="../../../assets/papers/clink-chop-thud.pdf?v=28464b5153">阅读论文 ↗</a>
+        <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_Clink_Chop_Thud_-_Learning_Object_Sounds_from_Real-World_Interactions_ICCV_2025_paper.pdf">ICCV PDF ↗</a>
+        <a href="../../../assets/papers/clink-chop-thud.pdf?v=28464b5153">arXiv PDF ↗</a>
         <a href="https://clink-chop-thud.github.io/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
         <a href="https://github.com/mengyu-yang/clink-chop-thud" target="_blank" rel="noopener noreferrer">代码与数据 ↗</a>
       </div>
@@ -55,6 +56,11 @@
       <a href="../../../assets/research/clink-results.png" target="_blank" rel="noopener" aria-label="查看原尺寸图表"><img src="../../../assets/research/clink-results.png" alt="四组发声物体检测示例，比较视频画面、真实物体掩码与候选区域的视听匹配分数。" width="1312" height="452"></a>
       <figcaption>论文图 5。每组三幅图依次为视频画面、真实物体掩码和候选物体区域的视听匹配分数。红色表示匹配程度较高，蓝色表示较低。</figcaption>
     </figure>
+
+    <section class="paper-section" id="contribution">
+      <h2>我参与的工作</h2>
+      <p>我参与了物体掩码标注与特征处理流程的搭建，以及在 EPIC-KITCHENS 和 Ego4D 上的对比评估和消融实验。</p>
+    </section>
 
     <section class="paper-section" id="question">
       <h2>声音来自哪个物体？</h2>
@@ -75,20 +81,17 @@
       <p>发声物体检测基准使用 EPIC-KITCHENS 的 583 段视频和 Ego4D 的 572 段视频，真实物体由人工标注。如果得分最高的候选物体是实际参与发声的物体之一，就计为预测正确。</p>
       <div class="table-scroll">
         <table class="results-table">
-          <caption>Top-1 准确率（%）· 论文表 2 的基础模型结果</caption>
+          <caption>发声物体检测 · Top-1 准确率（%）</caption>
           <thead><tr><th scope="col">方法</th><th scope="col">EPIC-KITCHENS</th><th scope="col">Ego4D</th></tr></thead>
           <tbody>
             <tr><th scope="row">SoundingActions（经过微调）</th><td>41.0</td><td>35.1</td></tr>
-            <tr><th scope="row">我们的基础模型</th><td><strong>49.6</strong></td><td><strong>43.9</strong></td></tr>
+            <tr><th scope="row">Ours（ICCV）</th><td>49.6</td><td>43.9</td></tr>
+            <tr><th scope="row">Ours++（arXiv）</th><td><strong>52.8</strong></td><td><strong>44.9</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p>相较上述基线，准确率分别提高 8.6 和 8.8 个百分点。消融实验进一步分析了物体掩码和槽注意力各自的作用。</p>
-    </section>
-
-    <section class="paper-section" id="contribution">
-      <h2>我参与的工作</h2>
-      <p>我参与了物体掩码标注与特征处理流程的搭建，以及在 EPIC-KITCHENS 和 Ego4D 上的对比评估和消融实验。</p>
+      <p>在 <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_Clink_Chop_Thud_-_Learning_Object_Sounds_from_Real-World_Interactions_ICCV_2025_paper.pdf#page=7">ICCV 论文表 2</a> 中，我们的模型比微调后的 SoundingActions 分别高出 8.6 和 8.8 个百分点。</p>
+      <p><a href="https://arxiv.org/html/2510.02313v1">arXiv 版表 2</a> 还报告了 Ours++ 的结果。模型权重不变，测试时对训练中使用的各种排列顺序分别计算预测，再取平均。与同一基线相比，准确率分别提高了 11.8 和 9.8 个百分点。</p>
     </section>
 
     <section class="paper-section" id="scope">

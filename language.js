@@ -12,8 +12,9 @@
   // Read near the top of the viewport. The URL fragment can be many sections behind.
   function readingPosition() {
     if (window.scrollY <= 1) return '';
-    if (document.getElementById('contact') &&
-        window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) return 'contact';
+    const contact = document.getElementById('contact');
+    if (contact && (contact.getBoundingClientRect().top <= innerHeight * .5 ||
+        window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2)) return 'contact';
     const line = Math.max(135, Math.min(220, innerHeight * .3));
     let id = '';
     for (const element of sections) {
